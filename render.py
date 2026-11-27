@@ -148,7 +148,7 @@ class Poster:
             "cardh": load_font("DejaVuSans-Bold.ttf", 11),
             "cardd": load_font("DejaVuSans.ttf", 11),
             "dct": load_font("DejaVuSans-Bold.ttf", 12),
-            "dci": load_font("DejaVuSans.ttf", 9),
+            "dci": load_font("DejaVuSans.ttf", 8),
             "foot": load_font("DejaVuSans.ttf", 10),
         }
         self.proj = None
@@ -415,18 +415,18 @@ class Poster:
     def date_check(self):
         """Red box naming the look-alike stories that are NOT 27 Nov.
 
-        Four columns of six, each item carrying the day it really
+        Five columns of five, each item carrying the day it really
         belongs to, so the poster cannot be accused of passing off
-        yesterday's news as today's. Items are kept short (<=44 chars)
-        so they fit the 244px column width.
+        yesterday's news as today's. Items are kept short (<=35 chars)
+        so they fit the 196px column width at 8pt.
         """
         d = self.d
         d.rectangle([16, 908, 1008, 994], outline=INK["red"], width=2)
         d.text((28, 914), self.data["date_check"]["title"],
                font=self.f["dct"], fill=INK["red"])
         for i, item in enumerate(self.data["date_check"]["items"]):
-            col, row = divmod(i, 6)
-            x = 24 + col * 244
+            col, row = divmod(i, 5)
+            x = 24 + col * 196
             y = 932 + row * 10
             d.text((x, y), "x  " + item, font=self.f["dci"],
                    fill=INK["text"])

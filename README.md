@@ -33,9 +33,11 @@ in `SOURCES.md`.
   lines because the two cities sit almost on top of each other at this
   scale.
 - **Grid:** 18 more stories in a 6-by-3 card grid, each with a colour-coded
-  region tag. The two sport results (NFL Thanksgiving, Europa League)
-  were played on the evening of 26 Nov but first published on 27 Nov.
-- **DATE CHECK box:** 23 look-alike stories that are deliberately left
+  region tag. The NFL Thanksgiving results were played on the evening of
+  26 Nov but first published on 27 Nov. The Europa League results were
+  played the same evening and are in the DATE CHECK box instead — they
+  were first reported 26 Nov.
+- **DATE CHECK box:** 25 look-alike stories that are deliberately left
   out, each with the day it really belongs to (28 Sep, 26 Nov, 25 Nov,
   24 Nov, 22–23 Nov, 14 Nov, or 30 Nov — a future event).
 - **Footer:** the publications the stories came from.

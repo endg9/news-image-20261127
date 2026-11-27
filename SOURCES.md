@@ -195,11 +195,19 @@ verbatim from the research file `../work/research/27nov-stories.md`.
    +2.1%. Source: AP, 27 Nov 2026; TradingView News (dpa-AFX), 27 Nov
    2026 —
    https://www.tradingview.com/news/dpa_afx:bd7eb9dfe4dba:0-asian-shares-rally-on-hopes-of-policy-support/
-2. **OSLO — Oil surplus of 5m bpd seen in 2027.** Rystad Energy
-   forecasts a global oil surplus of about 5 million barrels per day
-   next year, roughly 5% of worldwide demand, even if Gulf supplies
-   recover only partially. Source: Reuters via Kitco, 27 Nov 2026 —
-   https://www.kitco.com/news/off-the-wire/2026-11-27/opec-set-keep-oil-production-targets-steady-sources-say
+2. **WASHINGTON — Hackers breach US Air Force cloud.** Hackers
+   breached Cloud One, the US Air Force's flagship cloud computing
+   platform, three people familiar with the matter told Reuters in an
+   exclusive first published 27 Nov. The intrusion was discovered
+   within the past month during a system upgrade; the attackers
+   exploited a software flaw to reach the control plane. Identity of
+   the hackers, full scope and whether data was stolen are unknown;
+   US Cyber Command was brought in. Migration of apps to Cloud One
+   paused, updates blocked, some admin rights revoked. Source:
+   Reuters, 27 Nov 2026 —
+   https://www.militarytimes.com/news/your-military/2026/11/27/hackers-breach-us-air-force-flagship-cloud-one-computing-platform/
+   ; Engadget, published 2026-11-27T16:55:43Z —
+   https://www.engadget.com/2329586/hackers-reportedly-infiltrated-the-air-force-cloud-systems/
 3. **KARACHI — Building collapse toll rises to 8.** Death toll from the
    Baloch Colony building collapse rises to 8 on Friday (rescuers
    recovered 4 more bodies; ~10 still missing, 14 injured). Note: the
@@ -255,7 +263,7 @@ verbatim from the research file `../work/research/27nov-stories.md`.
 11. **PARIS / MADRID — Inflation falls in France, Spain.** Inflation falls
     more than expected in France and Spain in November on declining fuel
     prices. Source: Dow Jones via Morningstar, 27 Nov 2026 —
-    https://www.morningstar.com/news/dow-jones/202611272517/dow-jones-top-markets-headlines-at-7-am-et-stock-futures-jump-as-ai-trade-set-for-rebound-dubais
+    https://www.morningstar.com/news/dow-jones/202611271818/inflation-slides-in-france-spain-on-declining-fuel-prices-3rd-update
 12. **BEIJING — China industrial profit surges.** China's industrial profit
     rose 20.1% year-on-year in October, the fastest monthly pace since
     May (NBS release 09:30 Beijing time, 27 Nov); Jan–Oct profit
@@ -297,11 +305,19 @@ verbatim from the research file `../work/research/27nov-stories.md`.
     games (the third was trimmed for the 2-line cap), so the headline
     carries no number. Source: Side Action, 27 Nov 2026 —
     https://sideaction.co.uk/sportsbook/news/nfl-thanksgiving-2026-results-bears-eagles-bills/
-18. **EUROPE — Europa League results.** Europa League matchday 5: Crystal
-    Palace 2–1 Real Sociedad; Juventus 4–1 Omonia; Celtic 2–1 Torreense;
-    AZ Alkmaar 4–2 Sparta Prague. Note: played evening 26 Nov CET;
-    results published 27 Nov. Source: Sportradar, 27 Nov 2026 —
-    https://sportradar.com/?q=1067991057401862199
+18. **NEW YORK — Thanksgiving online sales hit $7.1bn.** US shoppers
+    spent about $7.1bn online on Thanksgiving Day (26 Nov), up 10.4%
+    on 2025 and $200m above Adobe's $6.9bn forecast, according to Adobe
+    Analytics figures reported on Friday morning 27 Nov. Note: the
+    $7.1bn is the ACTUAL Thanksgiving total, first reported 27 Nov —
+    it is not the $12.9bn Black Friday FORECAST (published 28 Sep,
+    DATE CHECK item 22). The previous day's version of the story
+    carried only the $6.9bn forecast; the $7.1bn figure could not exist
+    before Thanksgiving Day ended. Source: Adobe Analytics via AP,
+    27 Nov 2026 —
+    https://finchannel.com/black-friday-starts-after-7-1-billion-thanksgiving-online-spend/143244/american-business-trends/2026/11/
+    ; Global Brands Magazine, last updated 27 November 2026 —
+    https://www.globalbrandsmagazine.com/thanksgiving-online-spending-2026/
 
 ## DATE CHECK — deliberately excluded (first reported BEFORE 27 Nov)
 
@@ -366,6 +382,19 @@ These appear in the poster's DATE CHECK box with the day each belongs to:
     International's report is dated 27 Nov, but the announcement was
     Thursday night). The Jazan refinery attack that triggered it is
     already DATE CHECK item 2 (26 Nov).
+24. Oslo — Rystad sees a global oil surplus of ~5m bpd in 2027 — first
+    reported 26 Nov (Reuters via Kitco, 26 Nov:
+    https://www.kitco.com/news/off-the-wire/2026-11-26/opec-likely-roll-over-oil-output-targets-q1-capacity-disputes-persist,
+    dateline "Nov 26 (Reuters)", section "FORECASTS OF OIL SURPLUS
+    WEIGH ON MARKET": "Rystad Energy sees a global oil surplus
+    averaging around 5 million barrels per day next year"). The
+    identical Rystad line reappears in the 27 Nov OPEC wire — the
+    27 Nov article just repeats it.
+25. Europe — Europa League matchday 5 results — first reported 26 Nov
+    (matches played Thursday evening 26 Nov CET; UEFA's own page:
+    "Matchday 5, Thursday 26 November 2026"; Crystal Palace 2–1 Real
+    Sociedad, Juventus 4–1 Omonia; UEFA/SuperSport/beIN results
+    graphics all posted 2026-11-26).
 
 ## NOT USED — could not be verified
 
