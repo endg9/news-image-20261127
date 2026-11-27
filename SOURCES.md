@@ -5,7 +5,27 @@ date. All 28 stories were first reported on **27 November 2026**.
 Research was done live on 27 Nov 2026 (~23:00–00:00 WIB); URLs are copied
 verbatim from the research file `../work/research/27nov-stories.md`.
 
-## LEAD — Brussels: EU summit ends with no deal
+## LEAD — HORMUZ: tanker blast claim; Brent nears $98
+
+- **Story:** IRGC Navy said on Friday morning (27 Nov) that an oil tanker
+  exploded and caught fire after hitting a naval mine north of Ghavam
+  (Umm al Ghanam) Island; a second tanker was forced to turn back. No
+  vessel name, flag, cargo or casualty details given; NOT independently
+  verified — no UKMTO notice or CENTCOM confirmation at publication time.
+  Brent crude rose $1.14 (+1.2%) to $97.71 a barrel by 07:45 GMT, after
+  settling Thursday at $96.57, its highest since 6 Nov; on track for its
+  first weekly gain in four weeks. ANZ: Brent can push above $100 without
+  another major escalation. WTI $86.23. This follows the IRGC's 26 Nov
+  claim of two tankers hitting mines north of Khasab.
+- **Sources:** Anadolu Agency / Middle East Monitor, 27 Nov 2026 —
+  https://en.hathalyoum.net/amp/308801 ; Reuters via Kitco, 27 Nov 2026
+  — https://www.kitco.com/news/off-the-wire/2026-11-27/oil-track-snap-three-week-losing-streak-over-supply-fears
+- **First reported:** 27 Nov 2026.
+- **Wording note:** the poster says "IRGC says…" — this is an unverified
+  IRGC claim, never presented as confirmed fact. The hero panel is drawn
+  (PIL shapes only) and labelled "ILLUSTRATED PRICE PANEL" — not a photo.
+
+## FEATURE — Brussels: EU summit ends with no deal
 
 - **Story:** After 12+ hours of talks overnight 26–27 Nov, EU leaders left
   Brussels with neither the 2028–2034 budget nor the extra EUR 45bn loan
@@ -24,23 +44,19 @@ verbatim from the research file `../work/research/27nov-stories.md`.
 - **First reported:** 27 Nov 2026 (summit ended in the early hours of
   27 Nov; European Council President António Costa's press conference
   27 Nov).
+- **Note:** EUR 1.78tn is Costa's compromise figure; one outlet reports a
+  EUR 1.58tn ceiling — the poster labels it "BUDGET COMPROMISE" with the
+  note "10% below Commission's EUR 2tn plan", so the figure is presented
+  as the compromise, not as settled fact.
 
 ## PIN 1 — HORMUZ: tanker blast claim; Brent nears $98
 
-- **Story:** IRGC Navy said on Friday morning (27 Nov) that an oil tanker
-  exploded and caught fire after hitting a naval mine north of Ghavam
-  (Umm al Ghanam) Island; a second tanker was forced to turn back. No
-  vessel name, flag, cargo or casualty details given; NOT independently
-  verified — no UKMTO notice or CENTCOM confirmation at publication time.
-  Brent crude rose to about $97.71–$98 a barrel on Friday, on track for
-  its first weekly gain in four weeks. This follows the IRGC's 26 Nov
-  claim of two tankers hitting mines north of Khasab.
-- **Sources:** Anadolu Agency / Middle East Monitor, 27 Nov 2026 —
-  https://en.hathalyoum.net/amp/308801 ; Reuters via Kitco, 27 Nov 2026
-  — https://www.kitco.com/news/off-the-wire/2026-11-27/global-stocks-rally-ai-rebound-after-bruising-month-while-treasuries
-- **First reported:** 27 Nov 2026.
-- **Wording note:** the poster says "Iran says…" — this is an unverified
-  IRGC claim, never presented as confirmed fact.
+- **Story:** Same incident as the LEAD (see LEAD section for full
+  sourcing): IRGC Navy said on Friday morning (27 Nov) that a tanker
+  exploded after hitting a naval mine; a second turned back. Brent
+  $97.71–$98, on track for its first weekly gain in four weeks.
+- **First reported:** 27 Nov 2026. Unverified IRGC claim — the poster
+  says "Iran says…".
 
 ## PIN 2 — OTTAWA: Bill 21 mostly upheld
 
@@ -171,16 +187,20 @@ verbatim from the research file `../work/research/27nov-stories.md`.
 
 ## GRID — 18 more stories (all first reported 27 Nov 2026)
 
-1. **ISTANBUL — Turkey ratifies Mecca defence pact.** Erdogan completes
-   Turkey's ratification of the Mecca Joint Defence Agreement with
-   Pakistan and Saudi Arabia (Official Gazette, Friday 27 Nov; pact
-   signed in Mecca 7 Aug, parliament ratified 5 Nov; attack on one =
-   attack on all). Source: Reuters, 27 Nov 2026 —
-   https://en.hathalyoum.net/amp/308739
+1. **TOKYO / SEOUL — Asia rallies: Nikkei +2.1%, Kospi +4.3%.** Japan's
+   Nikkei 225 climbed 2.11% to 58,711.11 and South Korea's Kospi surged
+   4.34% to 4,915.68 on Friday 27 Nov, led by AI and chip stocks as Seoul
+   moved to expand its 10-trillion-won market stabilization fund and
+   Beijing pledged more support for its markets. Shanghai +3.7%, Hang Seng
+   +2.1%. Source: AP, 27 Nov 2026; TradingView News (dpa-AFX), 27 Nov
+   2026 —
+   https://www.tradingview.com/news/dpa_afx:bd7eb9dfe4dba:0-asian-shares-rally-on-hopes-of-policy-support/
 2. **RIYADH — Coalition hits 50 Houthi targets.** Saudi-led coalition
    says it destroyed 50 Houthi targets in Sanaa, Hodeidah and Saada
-   after the Jazan refinery attack. Source: WW6RAG Daily Brief, 27 Nov
-   2026 — https://ww6rag.com/news/
+   after the Jazan refinery attack; Reuters reported further coalition
+   strikes on Hodeidah port on Friday 27 Nov. Source: The Insight
+   International, 27 Nov 2026 —
+   https://theinsightinternational.com/saudi-coalition-50-houthi-targets-sanaa-hodeidah-saada-november-27/
 3. **KARACHI — Building collapse toll rises to 8.** Death toll from the
    Baloch Colony building collapse rises to 8 on Friday (rescuers
    recovered 4 more bodies; ~10 still missing, 14 injured). Note: the
@@ -196,20 +216,35 @@ verbatim from the research file `../work/research/27nov-stories.md`.
    spent today (+9.2% y/y); NRF expects ~183m shoppers and over $1tn in
    Nov/Dec holiday sales. Source: Zacks via TradingView, 27 Nov 2026 —
    https://www.tradingview.com/news/zacks:1e77dae77094b:0-pre-markets-up-ahead-of-shortened-trading-session/
-6. **WASHINGTON — Second judge blocks birthright order.** Second federal
-   judge blocks Trump's newer birthright-citizenship order. Source:
-   WW6RAG Daily Brief, 27 Nov 2026 — https://ww6rag.com/news/
-7. **WASHINGTON — Gun-dealer check rule takes effect.** DOJ rule takes
-   effect today (27 Nov) letting gun dealers run free FBI NICS checks on
-   employees/contractors with written consent. Source: WW6RAG Daily
-   Brief, 27 Nov 2026 — https://ww6rag.com/news/
+6. **SYDNEY — Flight Centre breach hits 500,000.** Flight Centre Travel
+   Group disclosed a cyberattack on a third-party accommodation booking
+   system; about 500,000 customer names were reportedly exposed, a very
+   small percentage with limited passport details. No payment data
+   accessed; flight bookings unaffected. Note: the breach was disclosed
+   26 Nov; the ~500,000 scale was first reported 27 Nov (IT Security
+   News 14:11) — the card covers the 27 Nov figure, the same "update"
+   treatment as the Karachi toll card. Source: IT Security News, 27 Nov
+   2026 —
+   https://www.itsecuritynews.info/flight-centre-data-breach-500k-names-exposed-passport-details-at-risk/
+   ; Help Net Security, 27 Nov 2026 —
+   https://www.helpnetsecurity.com/2026/11/27/flight-centre-travel-group-data-breach-booking-system/
+7. **WASHINGTON — Gun-dealer check rule takes effect.** DOJ Firearm
+   Handler Check rule takes effect today (27 Nov) letting gun dealers run
+   free FBI NICS checks on employees/contractors with written consent.
+   Source: DOJ / NSSF, 27 Nov 2026 —
+   https://www.nssf.org/articles/nssf-gives-thanks-for-progress-partnership-and-the-firearm-industry/
 8. **PARIS — Cyberattack hits AFP platform.** Cyberattack forces Agence
-   France-Presse (AFP) to take its client news platform offline. Source:
-   WW6RAG Daily Brief, 27 Nov 2026 — https://ww6rag.com/news/
-9. **FRANKFURT — ECB picks Lagarde successor.** ECB picks Pablo Hernández
-   de Cos to succeed Christine Lagarde as its next chief. Source:
-   Headlines Briefing, 27 Nov 2026 —
-   https://headlinesbriefing.medium.com/daily-briefing-friday-november-27-2026-affb46f9a8c3
+   France-Presse (AFP) to take its AFP Forum client platform offline;
+   intrusion began ~01:30 Paris time, client FTP credentials used. First
+   reported 27 Nov. Source: Cybernews, 27 Nov 2026 —
+   https://cybernews.com/security/afp-data-breach-global-news-platform/
+9. **LONDON — Gold tops $3,640; Bitcoin nears $62,000.** Gold jumped
+   2.7% to $3,662 an ounce (COMEX, 04:41 UTC) and spot gold rose 2.3% to
+   $3,647.79 on Friday 27 Nov; Bitcoin held near $61,500, touching
+   $62,248 intraday. Source: Reuters via Kitco, 27 Nov 2026 —
+   https://www.kitco.com/news/off-the-wire/2026-11-27/global-stocks-rally-ai-rebound-after-bruising-month-while-treasuries
+   ; KuCoin, 27 Nov 2026 —
+   https://www.kucoin.com/news/flash/gold-surges-2-7-to-3-662-as-bitcoin-holds-at-61-463
 10. **DUBAI — Dubai stocks erase wartime losses.** Dubai's benchmark stock
     index erases wartime losses, passing its 27 Feb closing level; up
     nearly 14% so far this month. Source: Dow Jones via Morningstar,
@@ -283,6 +318,15 @@ These appear in the poster's DATE CHECK box with the day each belongs to:
     captured — 22–23 Nov
 15. The Hague — trial of former Philippine President Rodrigo Duterte at
     the ICC opens Monday 30 Nov 2026 — not a 27 Nov story (future event)
+16. Washington — second federal judge blocks Trump's newer
+    birthright-citizenship order (Judge Cooper, Nathan v. Trump) — ruling
+    issued Wednesday 25 Nov (Reuters, 25 Nov)
+17. Frankfurt — euro-area leaders back Pablo Hernandez de Cos as next
+    ECB chief — decided Thursday 26 Nov (Agence Europe 26/11/2026;
+    European Council statement 26 Nov)
+18. Istanbul — Turkey ratifies Mecca defence pact — parliament ratified
+    5 Nov, law signed 13 Nov, published in Official Gazette 14 Nov
+    (re-reported 27 Nov, but the act is 14 Nov)
 
 ## NOT USED — could not be verified
 

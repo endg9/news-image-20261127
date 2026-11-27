@@ -3,11 +3,12 @@
 
 A one-page newspaper poster built from stories.json plus a Natural
 Earth 110m land GeoJSON file. The page is a navy masthead, a lead
-block on the Brussels EU summit with three stat boxes and a 24-of-27
-backing bar, a full-width equirectangular world map with nine
-numbered pins and a key strip, an eighteen-card story grid, a DATE
-CHECK box naming look-alike stories that belong to other days, and
-a sources footer.
+block on the Hormuz tanker blast, an illustrated Brent price panel,
+a second feature on the Brussels EU summit with three stat boxes and
+a 24-of-27 backing bar, a shrunken equirectangular world map with
+nine numbered pins and a key strip, an eighteen-card story grid, a
+DATE CHECK box naming look-alike stories that belong to other days,
+and a sources footer.
 
 The output is deterministic: fixed coordinates, fixed fonts, fixed
 input order, and no timestamps anywhere, so the same inputs always
@@ -54,6 +55,9 @@ INK = {
     "edge": (208, 202, 188),
     "frame": (120, 130, 140),
     "barback": (222, 222, 222),
+    "flame": (232, 120, 24),
+    "flame2": (245, 180, 40),
+    "panelnote": (200, 208, 220),
 }
 
 REGION = {
@@ -124,7 +128,10 @@ class Poster:
             "date": load_font("DejaVuSans-Bold.ttf", 14),
             "tag": load_font("DejaVuSans.ttf", 12),
             "kick": load_font("DejaVuSans-Bold.ttf", 12),
-            "head": load_font("DejaVuSans-Bold.ttf", 34),
+            "head": load_font("DejaVuSans-Bold.ttf", 41),
+            "price": load_font("DejaVuSans-Bold.ttf", 28),
+            "heronote": load_font("DejaVuSans.ttf", 11),
+            "herocap": load_font("DejaVuSans-Bold.ttf", 8),
             "sub": load_font("DejaVuSans.ttf", 13),
             "big": load_font("DejaVuSans-Bold.ttf", 22),
             "lab": load_font("DejaVuSans-Bold.ttf", 10),
@@ -139,9 +146,9 @@ class Poster:
             "keyt": load_font("DejaVuSans.ttf", 10),
             "tagchip": load_font("DejaVuSans-Bold.ttf", 9),
             "cardh": load_font("DejaVuSans-Bold.ttf", 11),
-            "cardd": load_font("DejaVuSans.ttf", 9),
+            "cardd": load_font("DejaVuSans.ttf", 11),
             "dct": load_font("DejaVuSans-Bold.ttf", 12),
-            "dci": load_font("DejaVuSans.ttf", 10),
+            "dci": load_font("DejaVuSans.ttf", 9),
             "foot": load_font("DejaVuSans.ttf", 10),
         }
         self.proj = None
@@ -161,20 +168,48 @@ class Poster:
                font=self.f["tag"], fill=(200, 208, 220))
 
     def lead(self):
-        """Kicker, big headline, subline, three stat boxes, backing bar."""
+        """Kicker, two-line headline, subline. Stats live in eu_feature."""
         d = self.d
         lead = self.data["lead"]
-        d.text((16, 68), lead["kicker"], font=self.f["kick"],
+        d.text((16, 66), lead["kicker"], font=self.f["kick"],
                fill=INK["red"])
-        d.text((16, 84), lead["headline"], font=self.f["head"],
-               fill=INK["navy"])
+        for j, line in enumerate(lead["headline"].split("\n")):
+            d.text((16, 82 + j * 46), line, font=self.f["head"],
+                   fill=INK["navy"])
         draw_lines(d, wrap(lead["subline"], self.f["sub"], 992),
-                   16, 126, self.f["sub"], INK["text"], 17, cap=2)
+                   16, 162, self.f["sub"], INK["text"], 17, cap=2)
 
-        # three stat boxes across the left two-thirds
-        for i, tile in enumerate(lead["stats"]):
+    def hero_panel(self):
+        """Illustrated Brent price panel: flame, big price, weekly note.
+
+        Drawn with PIL shapes only - no news photos (copyrighted).
+        """
+        d = self.d
+        hero = self.data["hero"]
+        d.rectangle([16, 200, 1008, 248], fill=INK["navy"])
+        d.rectangle([16, 200, 1008, 203], fill=INK["gold"])
+        flame = [(52, 206), (62, 220), (66, 232), (60, 244),
+                 (44, 244), (38, 232), (42, 220)]
+        d.polygon(flame, fill=INK["flame"])
+        inner = [(52, 218), (58, 228), (56, 242), (48, 242), (46, 228)]
+        d.polygon(inner, fill=INK["flame2"])
+        d.text((92, 208), hero["price"], font=self.f["price"],
+               fill=(255, 255, 255))
+        d.text((410, 216), hero["note"], font=self.f["heronote"],
+               fill=INK["panelnote"])
+        cap = hero["caption"]
+        d.text((1008 - 16 - text_w(self.f["herocap"], cap), 206), cap,
+               font=self.f["herocap"], fill=INK["gold"])
+
+    def eu_feature(self):
+        """Second feature: EU summit title, stat boxes, backing bar."""
+        d = self.d
+        feat = self.data["eu_feature"]
+        d.text((16, 254), feat["title"], font=self.f["sec"],
+               fill=INK["navy"])
+        for i, tile in enumerate(feat["stats"]):
             x = 16 + i * 210
-            y = 158
+            y = 276
             d.rectangle([x, y, x + 200, y + 50], fill=INK["card"],
                         outline=INK["edge"], width=1)
             d.rectangle([x, y, x + 200, y + 3], fill=INK["red"])
@@ -184,10 +219,8 @@ class Poster:
                    fill=INK["grey"])
             d.text((x + 10, y + 40), tile["note"], font=self.f["note"],
                    fill=INK["text"])
-
-        # 24-of-27 backing bar on the right
-        bar = lead["bar"]
-        bx, by = 656, 158
+        bar = feat["bar"]
+        bx, by = 656, 276
         d.rectangle([bx, by, bx + 352, by + 50], fill=INK["card"],
                     outline=INK["edge"], width=1)
         d.text((bx + 10, by + 5), bar["title"], font=self.f["bart"],
@@ -233,13 +266,13 @@ class Poster:
     def map_panel(self):
         """Full-width world map with graticule, land and ocean labels."""
         d = self.d
-        d.text((16, 216), "THE WORLD IN NINE STORIES", font=self.f["sec"],
+        d.text((16, 332), "THE WORLD IN NINE STORIES", font=self.f["sec"],
                fill=INK["navy"])
         note = "Pins mark true locations - offset pins use leader lines"
-        d.text((1008 - text_w(self.f["secnote"], note), 219), note,
+        d.text((1008 - text_w(self.f["secnote"], note), 335), note,
                font=self.f["secnote"], fill=INK["grey"])
 
-        box = (16, 234, 1008, 556)
+        box = (16, 354, 1008, 592)
         bw, bh = box[2] - box[0], box[3] - box[1]
         scale = min(bw / 360.0, bh / (LAT_TOP - LAT_BOT))
         used_w = 360.0 * scale
@@ -325,7 +358,7 @@ class Poster:
         for i, pin in enumerate(self.data["pins"]):
             col, row = divmod(i, 3)
             x = 16 + col * 328
-            y = 564 + row * 24
+            y = 598 + row * 24
             cx, cy = x + 9, y + 9
             d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=INK["red"],
                       outline=(255, 255, 255), width=1)
@@ -352,18 +385,16 @@ class Poster:
         """Eighteen story cards in a 6-by-3 grid.
 
         Each card carries a coloured region square plus tag, a bold
-        headline (max 2 lines) and a short detail. The detail starts
-        right under the headline, so a one-line headline leaves room
-        for a third detail line.
+        headline (max 2 lines) and an optional short detail.
         """
         d = self.d
-        d.text((16, 640), self.data["grid_title"], font=self.f["sec"],
+        d.text((16, 676), self.data["grid_title"], font=self.f["sec"],
                fill=INK["navy"])
         for i, card in enumerate(self.data["grid"]):
             row, col = divmod(i, 6)
             x = 16 + col * 168
-            y = 662 + row * 74
-            d.rectangle([x, y, x + 160, y + 68], fill=INK["card"],
+            y = 700 + row * 68
+            d.rectangle([x, y, x + 160, y + 66], fill=INK["card"],
                         outline=INK["edge"], width=1)
             colour = REGION[card["region"]]
             d.rectangle([x + 8, y + 8, x + 16, y + 16], fill=colour)
@@ -373,28 +404,29 @@ class Poster:
             if len(head_lines) > 2:
                 raise ValueError("card headline too long: %r"
                                  % card["headline"])
-            end_y = draw_lines(d, head_lines, x + 8, y + 20,
+            end_y = draw_lines(d, head_lines, x + 8, y + 16,
                                self.f["cardh"], INK["text"], 12)
             cap = 3 if len(head_lines) == 1 else 2
-            draw_lines(d, wrap(card["detail"], self.f["cardd"], 144),
-                       x + 8, end_y + 1, self.f["cardd"], INK["grey"],
-                       11, cap=cap)
+            if card.get("detail"):
+                draw_lines(d, wrap(card["detail"], self.f["cardd"], 144),
+                           x + 8, end_y + 1, self.f["cardd"], INK["grey"],
+                           12, cap=cap)
 
     def date_check(self):
         """Red box naming the look-alike stories that are NOT 27 Nov.
 
-        Three columns of five, each item carrying the day it really
+        Three columns of six, each item carrying the day it really
         belongs to, so the poster cannot be accused of passing off
         yesterday's news as today's.
         """
         d = self.d
-        d.rectangle([16, 888, 1008, 980], outline=INK["red"], width=2)
-        d.text((28, 896), self.data["date_check"]["title"],
+        d.rectangle([16, 908, 1008, 994], outline=INK["red"], width=2)
+        d.text((28, 914), self.data["date_check"]["title"],
                font=self.f["dct"], fill=INK["red"])
         for i, item in enumerate(self.data["date_check"]["items"]):
-            col, row = divmod(i, 5)
+            col, row = divmod(i, 6)
             x = 28 + col * 320
-            y = 916 + row * 13
+            y = 932 + row * 10
             d.text((x, y), "x  " + item, font=self.f["dci"],
                    fill=INK["text"])
 
@@ -404,7 +436,7 @@ class Poster:
         lines = wrap(self.data["footer"], self.f["foot"], 992)
         if len(lines) > 2:
             raise ValueError("footer too long: %d lines" % len(lines))
-        y = 986
+        y = 998
         for line in lines:
             d.text(((CANVAS_W - text_w(self.f["foot"], line)) / 2, y),
                    line, font=self.f["foot"], fill=INK["grey"])
@@ -413,6 +445,8 @@ class Poster:
     def build(self):
         self.masthead()
         self.lead()
+        self.hero_panel()
+        self.eu_feature()
         self.map_panel()
         self.key_strip()
         self.grid()
