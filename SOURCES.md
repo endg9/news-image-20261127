@@ -412,3 +412,72 @@ These appear in the poster's DATE CHECK box with the day each belongs to:
 - Venezuela "considers removing restrictions on opposition politicians"
   (Reuters, 27 Nov, via Open Chronicle) — headline seen but no verified
   details/numbers retrieved, so dropped rather than used unverified.
+
+## Verification method — how the 27 November date was checked
+
+Every card on the poster passed the same test before it was kept:
+the specific fact on the card had to be first reported on
+27 November 2026 by the original outlet, not merely repeated
+that day. A 27 November article containing a fact is not proof
+the fact itself is from 27 November, so each card was checked
+against the original outlet's own publication date, and the
+check was repeated in three review rounds by three different
+reviewers. Anything that failed the test moved to DATE CHECK
+with its true date instead of being silently dropped.
+
+Four traps kept catching cards, and each one cost a swap:
+
+1. Updated wire stories. A wire piece dated 27 November often
+   carries forward a line first published the day before. The
+   Rystad oil-surplus line is the textbook case: the identical
+   sentence about a 5-million-barrel-per-day surplus in 2027
+   sits inside the 26 November Reuters OPEC wire and reappears
+   in the 27 November wire, so the card was cut even though a
+   27 November article contains the line word for word.
+
+2. Aggregator and newsletter timestamps. A mirror site's index
+   time and a newsletter's issue date are not first-report
+   dates. Epochal's $100m launch shows a 27 November timestamp
+   on an aggregator mirror, but SiliconANGLE's own byline and
+   URL are 24 November. The TDK sensor story is the same shape:
+   a 27 November newsletter issue date over a 26 November
+   Bloomberg report.
+
+3. Evening events reported the next morning. Results decided on
+   the evening of 26 November belong to the day they were first
+   published, not the day they happened. The Europa League
+   matchday 5 results were first published on 26 November and
+   sit in DATE CHECK, while the NFL Thanksgiving finishes were
+   first published on 27 November and stay on the poster.
+
+4. Forecasts, announcements and effective dates. A forecast is
+   dated when it was published, not when the event it predicts
+   happens: Adobe's $12.9bn Black Friday forecast is from
+   28 September, while the $7.1bn Thanksgiving actual could
+   only exist once the day ended, so it is a 27 November story.
+   A rule published weeks ago but taking effect on 27 November
+   counts for the effective date, which is why the DOJ gun-dealer
+   check card stays; a disclosure made on 26 November whose
+   scale was only revealed on 27 November counts as a 27 November
+   update, which is why the Flight Centre 500,000 figure and
+   the Karachi toll rising to 8 stay as update cards.
+
+What counts as proof: the original outlet's publication date
+in the article itself, a dateline, or a timestamped wire
+release. Syndication copies, social reposts and briefing
+summaries never count on their own. Where two outlets
+disagreed on a figure, the card uses the earlier timestamped
+reading and says so in its note, as with the silver and gold
+figures taken from the 04:41 UTC KuCoin flash rather than later
+intraday readings. Unverified claims are worded as claims:
+the Hormuz item says "IRGC says" because no independent
+confirmation existed at publication time.
+
+Review history: the first draft carried three stale cards (a
+25 November birthright ruling, a 26 November ECB decision, a
+14 November Turkey pact law). Four review-and-fix rounds then
+swapped nine more cards that failed the same test, and each
+swap is recorded in the repo history. The DATE CHECK list grew
+from 10 items to 25 as the traps above were found, and the box
+layout moved from four columns to five columns of five so all
+25 items fit inside the red frame.

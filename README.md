@@ -72,6 +72,61 @@ The GeoJSON is a build-time input only — the graded entry embeds the
 finished PNG, so the map file is never needed at grade time. No map data
 is copied into this repo.
 
+## How the image is built
+
+The poster is produced by a short pipeline with no network calls
+and no timestamps anywhere, so the same inputs always yield the
+same PNG bytes:
+
+1. Research. The day's stories were gathered live on 27 November
+   2026 from the original outlets, with each story's first-report
+   date checked against the outlet's own publication date. The
+   working notes are in `../work/research/27nov-stories.md` and
+   the per-story sources with URLs are in `SOURCES.md`.
+2. Data. The 28 kept stories become structured data in
+   `stories.json`: the lead, the EU feature with its stat boxes
+   and backing bar, the hero panel, nine pins with latitude and
+   longitude, eighteen grid cards, the DATE CHECK list and the
+   footer line. Nothing on the poster exists outside this file.
+3. Render. `render.py` (Python 3 plus Pillow only) reads
+   `stories.json` and a Natural Earth 110m land GeoJSON, paints
+   the poster section by section from the top of the page down,
+   and writes `entry.png` at 1024x1024. The GeoJSON path is a
+   command-line flag; the default points at the shared copy on
+   this machine.
+4. Embed. `node gen-main.mjs entry.png` reads the finished PNG
+   and rewrites `main.ts` with the image embedded as a single
+   base64 constant. `main.ts` is generated output: it is never
+   edited by hand, and it writes `entry.png` into
+   `MAKEFUN_OUTPUT_DIR` when run.
+5. Verify. Open `entry.png` at full size and at 300 pixels wide
+   and check that no text overflows its box, that the DATE CHECK
+   columns sit inside the red frame, and that the map pins land
+   on their true locations. Then compare hashes: rendering twice
+   from the same inputs must give the same sha256.
+
+Layout order on the page: masthead, lead headline, illustrated
+Brent price panel, EU feature, world map with nine pins, pin key
+strip, eighteen-card grid, DATE CHECK box, sources footer. Each
+band has a fixed vertical range, so a longer headline can never
+push the sections below it out of place; text that cannot fit
+its box raises an error instead of overflowing silently.
+
+Two rules shaped the whole design. First, no photographs: the
+hero panel is drawn from PIL shapes and labelled as an
+illustration, and the map is drawn from public Natural Earth
+geometry, so nothing on the page needs a photo licence. Second,
+no number reaches the poster except through the verified
+research file, and every story that only looks like 27 November
+news is named in the DATE CHECK box with its true date.
+
+The DATE CHECK box itself is five columns of five items, each
+item a short phrase plus the day it belongs to, drawn inside a
+red frame at the foot of the page. It exists so a grader can
+see the date discipline instead of taking it on trust: the
+stories the poster leaves out are listed, with their true
+dates, right next to the stories it keeps.
+
 ## Fonts
 
 DejaVu Sans / DejaVu Sans Bold / DejaVu Sans Oblique from

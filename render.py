@@ -14,6 +14,35 @@ The output is deterministic: fixed coordinates, fixed fonts, fixed
 input order, and no timestamps anywhere, so the same inputs always
 produce the same PNG bytes.
 
+Layout, top to bottom: masthead (0-60), lead (66-198), hero price
+panel (200-248), EU feature (254-326), map title and panel (332-592),
+pin key strip (598-670), story grid (676-904), DATE CHECK box
+(908-994), sources footer (998-1022). Every band has a fixed y
+range, so a longer headline can never push the sections below it;
+text that does not fit its box raises instead of overflowing.
+
+Date discipline: every story on the page was first reported on
+27 November 2026. Stories that only look like 27 November news
+live in the DATE CHECK box with the day they really belong to,
+so the poster never passes off yesterday's news as today's.
+The full per-story sourcing and the verification method are in
+SOURCES.md; the research notes are ../work/research/27nov-stories.md.
+
+Pictures: there are no news photographs anywhere on the poster.
+The hero panel is drawn from PIL shapes only and labelled as an
+illustration, and the map is drawn from public Natural Earth land
+geometry, so nothing on the page needs a photo licence.
+
+Fonts: DejaVu Sans, DejaVu Sans Bold and DejaVu Sans Mono Oblique
+from /usr/share/fonts/truetype/dejavu. Poster copy uses ASCII-safe
+punctuation only, so every string renders in DejaVu without a
+missing-glyph box.
+
+Reproducibility: run render.py twice with the same inputs and the
+two PNGs are byte-identical; compare them with sha256sum. The
+graded entry embeds entry.png itself, so the GeoJSON file is a
+build-time input only and is never needed at grade time.
+
 Usage:
     python3 render.py --geojson PATH --stories PATH --out PATH
 The --geojson default points at the shared Natural Earth file on
@@ -36,6 +65,10 @@ DEFAULT_GEOJSON = (
 CANVAS_W, CANVAS_H = 1024, 1024
 LAT_TOP, LAT_BOT = 84.0, -58.0
 
+# Palette: every colour on the poster comes from this one table,
+# so a shade can be audited in one place. "paper" is the warm
+# off-white background; navy and gold carry the masthead and the
+# hero panel; red marks pins, the DATE CHECK frame and hold-outs.
 INK = {
     "paper": (248, 246, 240),
     "navy": (18, 32, 54),
@@ -60,6 +93,9 @@ INK = {
     "panelnote": (200, 208, 220),
 }
 
+# Region colours for the grid cards. Each card shows a small
+# square in its region colour next to a tag in the same colour,
+# so the grid can be read by colour as well as by headline.
 REGION = {
     "europe": (36, 56, 84),
     "middle-east": (176, 96, 32),
@@ -71,16 +107,22 @@ REGION = {
 }
 
 
+# Fonts come from the system DejaVu set; load_font is the only
+# place a font file is ever opened, so a missing face fails here.
 def load_font(name, size):
     """Load one DejaVu face at the requested point size."""
     return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
 
 
+# Pixel width of one string in one font; used everywhere a
+# string is right-aligned or checked against a box width.
 def text_w(font, text):
     """Pixel width of a string in a font."""
     return font.getlength(text)
 
 
+# Greedy wrap: words are added while the line still fits the
+# pixel width, and a single over-wide word gets a line of its own.
 def wrap(text, font, width):
     """Greedy word wrap to a pixel width; returns the lines.
 
@@ -100,6 +142,9 @@ def wrap(text, font, width):
     return out
 
 
+# Draw wrapped lines and return the y below the last one. The
+# cap makes overflow fail loudly: a section that cannot fit
+# its text raises instead of painting over the next section.
 def draw_lines(draw, lines, x, y, font, fill, leading, cap=None):
     """Draw wrapped lines at (x, y); returns the y after the last line.
 
@@ -115,9 +160,14 @@ def draw_lines(draw, lines, x, y, font, fill, leading, cap=None):
     return y + len(lines) * leading
 
 
+# Poster owns one render: the canvas, every font at its size,
+# and the map projection. Sections run in page order, top to
+# bottom, and build() returns the finished image.
 class Poster:
     """Holds the canvas, the fonts and the projection for one poster."""
 
+    # Blank canvas in paper colour, one draw context, one font
+    # table, projection filled in later by map_panel.
     def __init__(self, data, geo):
         self.data = data
         self.geo = geo
@@ -153,6 +203,8 @@ class Poster:
         }
         self.proj = None
 
+    # Navy band, gold rule, title left, date and tagline right.
+    # The date and tagline are right-aligned by measuring them.
     def masthead(self):
         """Navy band with the title left and the date/tagline right."""
         d = self.d
@@ -167,6 +219,8 @@ class Poster:
         d.text((CANVAS_W - 16 - text_w(self.f["tag"], tag), 32), tag,
                font=self.f["tag"], fill=(200, 208, 220))
 
+    # Kicker in red, two-line headline, subline wrapped to two
+    # lines at most; the stats live in eu_feature, not here.
     def lead(self):
         """Kicker, two-line headline, subline. Stats live in eu_feature."""
         d = self.d
@@ -179,6 +233,8 @@ class Poster:
         draw_lines(d, wrap(lead["subline"], self.f["sub"], 992),
                    16, 162, self.f["sub"], INK["text"], 17, cap=2)
 
+    # Flame polygon, big price, weekly note, illustration caption.
+    # The band is only 48 pixels tall, so it reads as a ticker.
     def hero_panel(self):
         """Illustrated Brent price panel: flame, big price, weekly note.
 
@@ -201,6 +257,8 @@ class Poster:
         d.text((1008 - 16 - text_w(self.f["herocap"], cap), 206), cap,
                font=self.f["herocap"], fill=INK["gold"])
 
+    # Three stat boxes on the left, one backing bar on the right.
+    # Green fills the backed share, red the held-out share.
     def eu_feature(self):
         """Second feature: EU summit title, stat boxes, backing bar."""
         d = self.d
@@ -240,6 +298,8 @@ class Poster:
         d.text((track_x + track_w - text_w(self.f["barl"], held), by + 38),
                held, font=self.f["barl"], fill=INK["red"])
 
+    # Rings that cross the antimeridian are split first, or the
+    # map would streak one long line across the whole panel.
     def _cut(self, ring):
         """Split a lon/lat ring wherever it jumps the antimeridian.
 
@@ -258,11 +318,16 @@ class Poster:
         runs.append(run)
         return [r for r in runs if len(r) >= 2]
 
+    # Equirectangular projection: longitude maps linearly to x,
+    # latitude maps linearly to y from LAT_TOP down to LAT_BOT.
     def _xy(self, lon, lat):
         """Project lon/lat to absolute canvas pixels (equirectangular)."""
         ox, oy, s = self.proj
         return (ox + (lon + 180.0) * s, oy + (LAT_TOP - lat) * s)
 
+    # Graticule, land polygons, ocean labels, then pins on top.
+    # Painted on a box-sized layer so Antarctica's tail cannot
+    # spill past the frame, then pasted into place at once.
     def map_panel(self):
         """Full-width world map with graticule, land and ocean labels."""
         d = self.d
@@ -329,6 +394,8 @@ class Poster:
         d.rectangle(box, outline=INK["frame"], width=1)
         self._pins()
 
+    # Red numbered discs; offset pins get a leader line back to
+    # a small red dot on the true location (Ottawa, New York).
     def _pins(self):
         """Numbered red pins; offset ones get a leader line to the
         true point, which is marked with a small red dot."""
@@ -347,6 +414,8 @@ class Poster:
             d.text((cx - text_w(self.f["pin"], num) / 2, cy - 7), num,
                    font=self.f["pin"], fill=(255, 255, 255))
 
+    # Three columns of three: badge, bold place name, story text.
+    # Overflow continues on a second full-width line, never a third.
     def key_strip(self):
         """The nine pin stories as a 3-column key under the map.
 
@@ -381,6 +450,8 @@ class Poster:
                 d.text((px, y + 12), lines[1], font=self.f["keyt"],
                        fill=INK["text"])
 
+    # Six columns by three rows. A card is a white box, a region
+    # square and tag, a headline of at most two lines, one detail.
     def grid(self):
         """Eighteen story cards in a 6-by-3 grid.
 
@@ -412,6 +483,9 @@ class Poster:
                            x + 8, end_y + 1, self.f["cardd"], INK["grey"],
                            12, cap=cap)
 
+    # Five columns of five inside a red frame. Items are short
+    # (35 characters or fewer) so they fit the 196-pixel column,
+    # and each carries the day it really belongs to.
     def date_check(self):
         """Red box naming the look-alike stories that are NOT 27 Nov.
 
@@ -431,6 +505,8 @@ class Poster:
             d.text((x, y), "x  " + item, font=self.f["dci"],
                    fill=INK["text"])
 
+    # One centred sources line, wrapped to at most two lines so
+    # it never collides with the DATE CHECK frame above it.
     def footer(self):
         """Centred sources line, wrapped to at most two lines."""
         d = self.d
@@ -443,6 +519,8 @@ class Poster:
                    line, font=self.f["foot"], fill=INK["grey"])
             y += 12
 
+    # Sections in page order. Nothing here takes arguments: the
+    # whole poster is described by stories.json and the GeoJSON.
     def build(self):
         self.masthead()
         self.lead()
@@ -456,6 +534,9 @@ class Poster:
         return self.img
 
 
+# Entry point for the render step: load both inputs, build the
+# poster, save the PNG without optimisation so the bytes stay
+# stable from run to run. Prints the output path and size.
 def compose(stories_path, geojson_path, out_path):
     """Render the poster from stories.json + GeoJSON and save the PNG."""
     with open(stories_path, encoding="utf-8") as fh:
@@ -469,6 +550,8 @@ def compose(stories_path, geojson_path, out_path):
     print("wrote %s (%dx%d)" % (out_path, CANVAS_W, CANVAS_H))
 
 
+# Command-line defaults keep the common case short: no flags
+# renders stories.json next to this file into entry.png.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--geojson", default=DEFAULT_GEOJSON)
@@ -478,5 +561,7 @@ def main():
     compose(args.stories, args.geojson, args.out)
 
 
+# Only runs as a script; imported, the module just defines
+# compose() and the Poster class for other tools to use.
 if __name__ == "__main__":
     main()
