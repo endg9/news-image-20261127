@@ -1,0 +1,447 @@
+#!/usr/bin/env python3
+"""Paint THE WORLD IN PICTURES for Friday 27 November 2026.
+
+A one-page newspaper poster built from stories.json plus a Natural
+Earth 110m land GeoJSON file. The page is a navy masthead, a lead
+block on the Brussels EU summit with three stat boxes and a 24-of-27
+backing bar, a full-width equirectangular world map with nine
+numbered pins and a key strip, an eighteen-card story grid, a DATE
+CHECK box naming look-alike stories that belong to other days, and
+a sources footer.
+
+The output is deterministic: fixed coordinates, fixed fonts, fixed
+input order, and no timestamps anywhere, so the same inputs always
+produce the same PNG bytes.
+
+Usage:
+    python3 render.py --geojson PATH --stories PATH --out PATH
+The --geojson default points at the shared Natural Earth file on
+this machine; the graded entry embeds the finished PNG, so the
+GeoJSON is only needed at build time.
+"""
+
+import argparse
+import json
+import os
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT_DIR = "/usr/share/fonts/truetype/dejavu"
+DEFAULT_GEOJSON = (
+    "/home/hatch/workspace/makefun/news-image-20261126/"
+    "work/ne_110m_land.geojson"
+)
+CANVAS_W, CANVAS_H = 1024, 1024
+LAT_TOP, LAT_BOT = 84.0, -58.0
+
+INK = {
+    "paper": (248, 246, 240),
+    "navy": (18, 32, 54),
+    "navy2": (36, 56, 84),
+    "gold": (196, 150, 44),
+    "red": (176, 32, 32),
+    "green": (24, 104, 52),
+    "text": (30, 30, 30),
+    "grey": (98, 98, 98),
+    "sea": (206, 224, 232),
+    "land": (158, 182, 158),
+    "landline": (118, 146, 130),
+    "grat": (184, 202, 212),
+    "equator": (150, 172, 188),
+    "ocean": (108, 132, 148),
+    "card": (255, 255, 255),
+    "edge": (208, 202, 188),
+    "frame": (120, 130, 140),
+    "barback": (222, 222, 222),
+}
+
+REGION = {
+    "europe": (36, 56, 84),
+    "middle-east": (176, 96, 32),
+    "asia": (0, 122, 110),
+    "markets": (24, 104, 52),
+    "law": (150, 40, 60),
+    "tech": (90, 60, 160),
+    "sport": (70, 70, 70),
+}
+
+
+def load_font(name, size):
+    """Load one DejaVu face at the requested point size."""
+    return ImageFont.truetype(os.path.join(FONT_DIR, name), size)
+
+
+def text_w(font, text):
+    """Pixel width of a string in a font."""
+    return font.getlength(text)
+
+
+def wrap(text, font, width):
+    """Greedy word wrap to a pixel width; returns the lines.
+
+    A single word wider than the width goes on a line of its own.
+    """
+    out = []
+    cur = ""
+    for word in text.split(" "):
+        trial = (cur + " " + word).strip()
+        if text_w(font, trial) <= width or not cur:
+            cur = trial
+        else:
+            out.append(cur)
+            cur = word
+    if cur:
+        out.append(cur)
+    return out
+
+
+def draw_lines(draw, lines, x, y, font, fill, leading, cap=None):
+    """Draw wrapped lines at (x, y); returns the y after the last line.
+
+    Raises when the text needs more lines than `cap`, so copy that
+    cannot fit its box fails loudly instead of overflowing silently.
+    """
+    if cap is not None and len(lines) > cap:
+        raise ValueError(
+            "text needs %d lines (cap %d): %r" % (len(lines), cap, lines)
+        )
+    for i, line in enumerate(lines):
+        draw.text((x, y + i * leading), line, font=font, fill=fill)
+    return y + len(lines) * leading
+
+
+class Poster:
+    """Holds the canvas, the fonts and the projection for one poster."""
+
+    def __init__(self, data, geo):
+        self.data = data
+        self.geo = geo
+        self.img = Image.new("RGB", (CANVAS_W, CANVAS_H), INK["paper"])
+        self.d = ImageDraw.Draw(self.img)
+        self.f = {
+            "mast": load_font("DejaVuSans-Bold.ttf", 36),
+            "date": load_font("DejaVuSans-Bold.ttf", 14),
+            "tag": load_font("DejaVuSans.ttf", 12),
+            "kick": load_font("DejaVuSans-Bold.ttf", 12),
+            "head": load_font("DejaVuSans-Bold.ttf", 34),
+            "sub": load_font("DejaVuSans.ttf", 13),
+            "big": load_font("DejaVuSans-Bold.ttf", 22),
+            "lab": load_font("DejaVuSans-Bold.ttf", 10),
+            "note": load_font("DejaVuSans.ttf", 9),
+            "bart": load_font("DejaVuSans-Bold.ttf", 10),
+            "barl": load_font("DejaVuSans-Bold.ttf", 10),
+            "sec": load_font("DejaVuSans-Bold.ttf", 15),
+            "secnote": load_font("DejaVuSans.ttf", 10),
+            "ocean": load_font("DejaVuSansMono-Oblique.ttf", 10),
+            "pin": load_font("DejaVuSans-Bold.ttf", 11),
+            "keyp": load_font("DejaVuSans-Bold.ttf", 10),
+            "keyt": load_font("DejaVuSans.ttf", 10),
+            "tagchip": load_font("DejaVuSans-Bold.ttf", 9),
+            "cardh": load_font("DejaVuSans-Bold.ttf", 11),
+            "cardd": load_font("DejaVuSans.ttf", 9),
+            "dct": load_font("DejaVuSans-Bold.ttf", 12),
+            "dci": load_font("DejaVuSans.ttf", 10),
+            "foot": load_font("DejaVuSans.ttf", 10),
+        }
+        self.proj = None
+
+    def masthead(self):
+        """Navy band with the title left and the date/tagline right."""
+        d = self.d
+        d.rectangle([0, 0, CANVAS_W, 58], fill=INK["navy"])
+        d.rectangle([0, 58, CANVAS_W, 60], fill=INK["gold"])
+        d.text((16, 11), self.data["title"], font=self.f["mast"],
+               fill=(255, 255, 255))
+        stamp = self.data["date_label"]
+        d.text((CANVAS_W - 16 - text_w(self.f["date"], stamp), 10), stamp,
+               font=self.f["date"], fill=(255, 255, 255))
+        tag = self.data["tagline"]
+        d.text((CANVAS_W - 16 - text_w(self.f["tag"], tag), 32), tag,
+               font=self.f["tag"], fill=(200, 208, 220))
+
+    def lead(self):
+        """Kicker, big headline, subline, three stat boxes, backing bar."""
+        d = self.d
+        lead = self.data["lead"]
+        d.text((16, 68), lead["kicker"], font=self.f["kick"],
+               fill=INK["red"])
+        d.text((16, 84), lead["headline"], font=self.f["head"],
+               fill=INK["navy"])
+        draw_lines(d, wrap(lead["subline"], self.f["sub"], 992),
+                   16, 126, self.f["sub"], INK["text"], 17, cap=2)
+
+        # three stat boxes across the left two-thirds
+        for i, tile in enumerate(lead["stats"]):
+            x = 16 + i * 210
+            y = 158
+            d.rectangle([x, y, x + 200, y + 50], fill=INK["card"],
+                        outline=INK["edge"], width=1)
+            d.rectangle([x, y, x + 200, y + 3], fill=INK["red"])
+            d.text((x + 10, y + 6), tile["big"], font=self.f["big"],
+                   fill=INK["navy"])
+            d.text((x + 10, y + 29), tile["label"], font=self.f["lab"],
+                   fill=INK["grey"])
+            d.text((x + 10, y + 40), tile["note"], font=self.f["note"],
+                   fill=INK["text"])
+
+        # 24-of-27 backing bar on the right
+        bar = lead["bar"]
+        bx, by = 656, 158
+        d.rectangle([bx, by, bx + 352, by + 50], fill=INK["card"],
+                    outline=INK["edge"], width=1)
+        d.text((bx + 10, by + 5), bar["title"], font=self.f["bart"],
+               fill=INK["grey"])
+        track_x, track_y, track_w = bx + 10, by + 22, 332
+        d.rectangle([track_x, track_y, track_x + track_w, track_y + 14],
+                    fill=INK["barback"])
+        total = bar["backed"] + bar["held_out"]
+        fill_w = int(track_w * bar["backed"] / total)
+        d.rectangle([track_x, track_y, track_x + fill_w, track_y + 14],
+                    fill=INK["green"])
+        d.rectangle([track_x + fill_w, track_y, track_x + track_w,
+                     track_y + 14], fill=INK["red"])
+        d.text((track_x, by + 38), "%d backed it" % bar["backed"],
+               font=self.f["barl"], fill=INK["green"])
+        held = "%d held out" % bar["held_out"]
+        d.text((track_x + track_w - text_w(self.f["barl"], held), by + 38),
+               held, font=self.f["barl"], fill=INK["red"])
+
+    def _cut(self, ring):
+        """Split a lon/lat ring wherever it jumps the antimeridian.
+
+        A jump of more than 180 degrees of longitude means the ring
+        crossed the map edge; keeping it whole would streak a line
+        across the entire map. Returns the surviving runs.
+        """
+        runs = []
+        run = [ring[0]]
+        for a, b in zip(ring, ring[1:]):
+            if abs(b[0] - a[0]) > 180:
+                runs.append(run)
+                run = [b]
+            else:
+                run.append(b)
+        runs.append(run)
+        return [r for r in runs if len(r) >= 2]
+
+    def _xy(self, lon, lat):
+        """Project lon/lat to absolute canvas pixels (equirectangular)."""
+        ox, oy, s = self.proj
+        return (ox + (lon + 180.0) * s, oy + (LAT_TOP - lat) * s)
+
+    def map_panel(self):
+        """Full-width world map with graticule, land and ocean labels."""
+        d = self.d
+        d.text((16, 216), "THE WORLD IN NINE STORIES", font=self.f["sec"],
+               fill=INK["navy"])
+        note = "Pins mark true locations - offset pins use leader lines"
+        d.text((1008 - text_w(self.f["secnote"], note), 219), note,
+               font=self.f["secnote"], fill=INK["grey"])
+
+        box = (16, 234, 1008, 556)
+        bw, bh = box[2] - box[0], box[3] - box[1]
+        scale = min(bw / 360.0, bh / (LAT_TOP - LAT_BOT))
+        used_w = 360.0 * scale
+        used_h = (LAT_TOP - LAT_BOT) * scale
+        ox = box[0] + (bw - used_w) / 2.0
+        oy = box[1] + (bh - used_h) / 2.0
+        self.proj = (ox, oy, scale)
+
+        # paint on a layer the size of the box so Antarctica's tail
+        # cannot spill past the frame, then paste it in place
+        layer = Image.new("RGB", (bw, bh), INK["sea"])
+        m = ImageDraw.Draw(layer)
+        lx, ly = ox - box[0], oy - box[1]
+
+        def at(lon, lat):
+            return (lx + (lon + 180.0) * scale,
+                    ly + (LAT_TOP - lat) * scale)
+
+        for lon in range(-180, 181, 30):
+            px, _ = at(lon, LAT_TOP)
+            m.line([(px, ly), (px, ly + used_h)], fill=INK["grat"], width=1)
+        for lat in range(-60, 85, 30):
+            _, py = at(-180, lat)
+            m.line([(lx, py), (lx + used_w, py)], fill=INK["grat"], width=1)
+        _, eq = at(-180, 0)
+        for xx in range(int(lx), int(lx + used_w), 8):
+            m.line([(xx, eq), (xx + 4, eq)], fill=INK["equator"], width=1)
+
+        for feat in self.geo["features"]:
+            geom = feat["geometry"]
+            if geom["type"] == "MultiPolygon":
+                polys = geom["coordinates"]
+            else:
+                polys = [geom["coordinates"]]
+            for poly in polys:
+                for i, ring in enumerate(poly):
+                    shade = INK["land"] if i == 0 else INK["sea"]
+                    for run in self._cut(ring):
+                        pts = [at(lon, lat) for lon, lat in run]
+                        if len(pts) >= 3:
+                            m.polygon(pts, fill=shade)
+                for run in self._cut(poly[0]):
+                    pts = [at(lon, lat) for lon, lat in run]
+                    if len(pts) >= 2:
+                        m.line(pts, fill=INK["landline"], width=1)
+
+        for label, lon, lat in [("PACIFIC", -150, -28),
+                                ("ATLANTIC", -28, -18),
+                                ("INDIAN OCEAN", 82, -38)]:
+            px, py = at(lon, lat)
+            m.text((px, py), label, font=self.f["ocean"], fill=INK["ocean"])
+
+        self.img.paste(layer, (box[0], box[1]))
+        d.rectangle(box, outline=INK["frame"], width=1)
+        self._pins()
+
+    def _pins(self):
+        """Numbered red pins; offset ones get a leader line to the
+        true point, which is marked with a small red dot."""
+        d = self.d
+        for pin in self.data["pins"]:
+            txp, typ = self._xy(pin["lon"], pin["lat"])
+            cx, cy = txp + pin.get("dx", 0), typ + pin.get("dy", 0)
+            if pin.get("dx", 0) or pin.get("dy", 0):
+                d.line([(txp, typ), (cx, cy)], fill=INK["red"], width=1)
+                d.ellipse([txp - 2, typ - 2, txp + 2, typ + 2],
+                          fill=INK["red"])
+            r = 9
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=INK["red"],
+                      outline=(255, 255, 255), width=2)
+            num = str(pin["n"])
+            d.text((cx - text_w(self.f["pin"], num) / 2, cy - 7), num,
+                   font=self.f["pin"], fill=(255, 255, 255))
+
+    def key_strip(self):
+        """The nine pin stories as a 3-column key under the map.
+
+        Each entry is a red number badge, a bold place name, then the
+        story text; the first text line starts after the place name
+        and any overflow continues on a second full-width line.
+        """
+        d = self.d
+        for i, pin in enumerate(self.data["pins"]):
+            col, row = divmod(i, 3)
+            x = 16 + col * 328
+            y = 564 + row * 24
+            cx, cy = x + 9, y + 9
+            d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=INK["red"],
+                      outline=(255, 255, 255), width=1)
+            num = str(pin["n"])
+            d.text((cx - text_w(self.f["pin"], num) / 2, cy - 7), num,
+                   font=self.f["pin"], fill=(255, 255, 255))
+            prefix = "%s - " % pin["place"]
+            px = x + 22
+            d.text((px, y), prefix, font=self.f["keyp"], fill=INK["navy"])
+            pw = text_w(self.f["keyp"], prefix)
+            lines = wrap(pin["text"], self.f["keyt"], 298 - pw)
+            if len(lines) > 2:
+                rest = wrap(" ".join(lines[1:]), self.f["keyt"], 298)
+                lines = [lines[0]] + rest
+            if len(lines) > 2:
+                raise ValueError("key entry too long: %r" % pin["text"])
+            d.text((px + pw, y), lines[0], font=self.f["keyt"],
+                   fill=INK["text"])
+            if len(lines) > 1:
+                d.text((px, y + 12), lines[1], font=self.f["keyt"],
+                       fill=INK["text"])
+
+    def grid(self):
+        """Eighteen story cards in a 6-by-3 grid.
+
+        Each card carries a coloured region square plus tag, a bold
+        headline (max 2 lines) and a short detail. The detail starts
+        right under the headline, so a one-line headline leaves room
+        for a third detail line.
+        """
+        d = self.d
+        d.text((16, 640), self.data["grid_title"], font=self.f["sec"],
+               fill=INK["navy"])
+        for i, card in enumerate(self.data["grid"]):
+            row, col = divmod(i, 6)
+            x = 16 + col * 168
+            y = 662 + row * 74
+            d.rectangle([x, y, x + 160, y + 68], fill=INK["card"],
+                        outline=INK["edge"], width=1)
+            colour = REGION[card["region"]]
+            d.rectangle([x + 8, y + 8, x + 16, y + 16], fill=colour)
+            d.text((x + 20, y + 6), card["tag"], font=self.f["tagchip"],
+                   fill=colour)
+            head_lines = wrap(card["headline"], self.f["cardh"], 144)
+            if len(head_lines) > 2:
+                raise ValueError("card headline too long: %r"
+                                 % card["headline"])
+            end_y = draw_lines(d, head_lines, x + 8, y + 20,
+                               self.f["cardh"], INK["text"], 12)
+            cap = 3 if len(head_lines) == 1 else 2
+            draw_lines(d, wrap(card["detail"], self.f["cardd"], 144),
+                       x + 8, end_y + 1, self.f["cardd"], INK["grey"],
+                       11, cap=cap)
+
+    def date_check(self):
+        """Red box naming the look-alike stories that are NOT 27 Nov.
+
+        Three columns of five, each item carrying the day it really
+        belongs to, so the poster cannot be accused of passing off
+        yesterday's news as today's.
+        """
+        d = self.d
+        d.rectangle([16, 888, 1008, 980], outline=INK["red"], width=2)
+        d.text((28, 896), self.data["date_check"]["title"],
+               font=self.f["dct"], fill=INK["red"])
+        for i, item in enumerate(self.data["date_check"]["items"]):
+            col, row = divmod(i, 5)
+            x = 28 + col * 320
+            y = 916 + row * 13
+            d.text((x, y), "x  " + item, font=self.f["dci"],
+                   fill=INK["text"])
+
+    def footer(self):
+        """Centred sources line, wrapped to at most two lines."""
+        d = self.d
+        lines = wrap(self.data["footer"], self.f["foot"], 992)
+        if len(lines) > 2:
+            raise ValueError("footer too long: %d lines" % len(lines))
+        y = 986
+        for line in lines:
+            d.text(((CANVAS_W - text_w(self.f["foot"], line)) / 2, y),
+                   line, font=self.f["foot"], fill=INK["grey"])
+            y += 12
+
+    def build(self):
+        self.masthead()
+        self.lead()
+        self.map_panel()
+        self.key_strip()
+        self.grid()
+        self.date_check()
+        self.footer()
+        return self.img
+
+
+def compose(stories_path, geojson_path, out_path):
+    """Render the poster from stories.json + GeoJSON and save the PNG."""
+    with open(stories_path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    with open(geojson_path, encoding="utf-8") as fh:
+        geo = json.load(fh)
+
+    poster = Poster(data, geo)
+    img = poster.build()
+    img.save(out_path, format="PNG", optimize=False)
+    print("wrote %s (%dx%d)" % (out_path, CANVAS_W, CANVAS_H))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--geojson", default=DEFAULT_GEOJSON)
+    ap.add_argument("--stories", default=os.path.join(HERE, "stories.json"))
+    ap.add_argument("--out", default=os.path.join(HERE, "entry.png"))
+    args = ap.parse_args()
+    compose(args.stories, args.geojson, args.out)
+
+
+if __name__ == "__main__":
+    main()

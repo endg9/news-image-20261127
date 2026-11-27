@@ -1,0 +1,302 @@
+# SOURCES — news-image-20261127
+
+Every story on the poster, with its publication, URL and first-report
+date. All 28 stories were first reported on **27 November 2026**.
+Research was done live on 27 Nov 2026 (~23:00–00:00 WIB); URLs are copied
+verbatim from the research file `../work/research/27nov-stories.md`.
+
+## LEAD — Brussels: EU summit ends with no deal
+
+- **Story:** After 12+ hours of talks overnight 26–27 Nov, EU leaders left
+  Brussels with neither the 2028–2034 budget nor the extra EUR 45bn loan
+  for Ukraine agreed; the decision moves to the 17–18 December summit.
+  24 of 27 member states backed the EUR 45bn loan; the hold-outs are
+  Czechia, Hungary and Slovakia; Bulgaria would join only the non-military
+  part. The EUR 45bn would cover about two-thirds of Ukraine's estimated
+  EUR 70bn funding gap in 2027 (up to EUR 25bn defence, up to EUR 20bn
+  budget support), on top of the existing EUR 90bn Ukraine Support Loan
+  for 2026–2027. Costa's budget compromise: EUR 1.78 trillion, about 10%
+  below the Commission's original proposal of almost EUR 2 trillion.
+- **Sources:** Reuters via multiple outlets, 27 Nov 2026; BytesEU /
+  United24 Media, 27 Nov 2026 — https://www.byteseu.com/2550650/ ;
+  Brussels Morning, 27 Nov 2026 —
+  https://brusselsmorning.com/ukraine-45-billion-loan-unresolved/106996/
+- **First reported:** 27 Nov 2026 (summit ended in the early hours of
+  27 Nov; European Council President António Costa's press conference
+  27 Nov).
+
+## PIN 1 — HORMUZ: tanker blast claim; Brent nears $98
+
+- **Story:** IRGC Navy said on Friday morning (27 Nov) that an oil tanker
+  exploded and caught fire after hitting a naval mine north of Ghavam
+  (Umm al Ghanam) Island; a second tanker was forced to turn back. No
+  vessel name, flag, cargo or casualty details given; NOT independently
+  verified — no UKMTO notice or CENTCOM confirmation at publication time.
+  Brent crude rose to about $97.71–$98 a barrel on Friday, on track for
+  its first weekly gain in four weeks. This follows the IRGC's 26 Nov
+  claim of two tankers hitting mines north of Khasab.
+- **Sources:** Anadolu Agency / Middle East Monitor, 27 Nov 2026 —
+  https://en.hathalyoum.net/amp/308801 ; Reuters via Kitco, 27 Nov 2026
+  — https://www.kitco.com/news/off-the-wire/2026-11-27/global-stocks-rally-ai-rebound-after-bruising-month-while-treasuries
+- **First reported:** 27 Nov 2026.
+- **Wording note:** the poster says "Iran says…" — this is an unverified
+  IRGC claim, never presented as confirmed fact.
+
+## PIN 2 — OTTAWA: Bill 21 mostly upheld
+
+- **Story:** The Supreme Court of Canada ruled on Friday 27 Nov
+  (2026 SCC 41) that Quebec validly used the notwithstanding clause to
+  enact Bill 21, so the ban on teachers, police and other public servants
+  wearing religious symbols at work stands. One exception: section 8
+  cannot be enforced against elected members of the National Assembly
+  whose beliefs require a face covering. The court also confirmed
+  legislatures may invoke the override clause pre-emptively, while courts
+  may still declare a law inconsistent with the Charter (no such
+  declaration here). Legal battle lasted 7+ years.
+- **Sources:** Supreme Court of Canada case in brief, 27 Nov 2026 —
+  https://scc-csc.ca/judgments-jugements/cb/2026/41231/?sfnsn=mo ;
+  Canadian Press, first published 27 Nov 2026 —
+  https://www.europesays.com/canada/310889/
+- **First reported:** 27 Nov 2026.
+
+## PIN 3 — WELLINGTON: hung parliament, 65–65
+
+- **Story:** The Electoral Commission's final count (published Friday
+  27 Nov) for the 7 Nov election: the ruling centre-right coalition holds
+  65 of 130 seats — one short of the 66 needed for a majority. National
+  40, Labour 36, Greens 17, ACT 13, NZ First 12, Opportunity 7,
+  Te Pāti Māori 5. Newcomer centrist Opportunity Party (leader Qiulae
+  Wong, 38) holds the balance of power; Labour leader Chris Hipkins
+  conceded Opportunity's 7 seats cannot deliver a left government.
+  484,865 special votes (16.5% of ballots) overturned the election-night
+  result; National lost two seats.
+- **Sources:** AP, 27 Nov 2026 —
+  https://www.wcia.com/news/international/ap-final-count-in-new-zealands-election-gives-neither-right-nor-left-bloc-enough-seats-for-a-majority/
+  ; Reuters, 27 Nov 2026 —
+  https://dailyfoxnews.com/news/43761/new-zealand-s-ruling-coalition-falls-just-short-of-majority-in-final-election
+- **First reported:** 27 Nov 2026.
+
+## PIN 4 — NEW YORK: Wall Street roars back after Thanksgiving
+
+- **Story:** After Thursday's Thanksgiving closure, US stock futures
+  surged Friday 27 Nov: Nasdaq-100 futures up ~2.5–2.8% (to ~26,717),
+  S&P 500 futures above 7,300 (+~1.65–2%), Dow futures up 500+ points
+  (~50,638). Gold jumped above $3,640/oz (+6.15% over two days); Bitcoin
+  rose ~2.5% to near $62,000. Asian markets joined in: Nikkei +2.1%,
+  Taiwan Taiex +2.5%, Stoxx 600 +1.5%. The rebound follows a bruising
+  month — the Nasdaq 100 had traded ~20% below its October record high
+  on Wednesday.
+- **Sources:** TradingView News, published 27 Nov 06:59 UTC —
+  https://www.tradingview.com/news/coinpedia:b38924855094b:0-us-stock-futures-surge-after-thanksgiving-break-as-nasdaq-jumps-2-5-s-p-500-tops-7-300/
+  ; Reuters via Kitco, 27 Nov 2026 —
+  https://www.kitco.com/news/off-the-wire/2026-11-27/global-stocks-rally-ai-rebound-after-bruising-month-while-treasuries
+- **First reported:** 27 Nov 2026.
+
+## PIN 5 — KYIV: 155 drones overnight; Estonia scrambles NATO jets
+
+- **Story:** Russia launched 155 attack drones overnight into Friday
+  27 Nov, including 83 jet-powered Shaheds; Ukraine's Air Force said 110
+  were downed or suppressed by 08:00, with strikes at 27 locations. One
+  man killed and at least 16 injured in Zaporizhzhia; power out in six
+  regions (Dnipropetrovsk, Zaporizhzhia, Kirovohrad, Sumy, Kharkiv,
+  Kherson). Estonia issued an air-threat warning and scrambled NATO
+  fighter jets over possible drone activity — its second such alert in a
+  week.
+- **Sources:** Kyiv Post via EuropeSays, 27 Nov 2026 —
+  https://www.europesays.com/3404374/ ; Ukrinform / Ukrainska Pravda via
+  Corticorp, first seen 27 Nov 2026 —
+  https://news.corticorp.com/story/2026-11-27-ukraine-theater-na-14
+- **First reported:** 27 Nov 2026 (overnight attack 26–27 Nov, first
+  reported the morning of 27 Nov).
+
+## PIN 6 — ROME: 16 hunger hotspots; famine risk in Sudan
+
+- **Story:** FAO and WFP warned Friday 27 Nov that hunger will worsen in
+  16 hotspots between December 2026 and May 2027, up from 13 in June.
+  Five of highest concern: Sudan, South Sudan, Somalia, parts of Nigeria
+  and Yemen. Famine risk in 13 areas of North Darfur and South Kordofan
+  (Sudan) through January 2027; ~19.5 million Sudanese (41% of the
+  population) face crisis-level hunger or worse. New hotspots added:
+  Southern Africa, Central American Dry Corridor, northeastern Uganda,
+  Chad; Lebanon removed. El Niño is a major driver; conflict drives
+  hunger in 12 of 16 hotspots.
+- **Sources:** WFP, 27 Nov 2026 —
+  https://www.wfp.org/news/el-nino-adds-new-hunger-hotspots-conflict-continues-drive-risk-famine-warn-fao-and-wfp
+  ; Reuters, 27 Nov 2026 —
+  https://wtbx.com/2026/11/27/un-warns-famine-risks-rising-as-hunger-hotspots-increase/
+- **First reported:** 27 Nov 2026.
+
+## PIN 7 — SHANGHAI: CSI 300 +4.2%
+
+- **Story:** China's blue-chip CSI 300 gained 4.2% on Friday 27 Nov, a
+  day after hitting its lowest since June 2025, after the State Council
+  (Premier Li Qiang) urged greater state-backed investment and the cabinet
+  rolled out more support for capital markets. Chinese shares were the
+  standout in a broad Asia rally (MSCI Asia ex-Japan +1.9%).
+- **Sources:** Reuters via Kitco, 27 Nov 2026 —
+  https://www.kitco.com/news/off-the-wire/2026-11-27/global-stocks-rally-ai-rebound-after-bruising-month-while-treasuries
+  ; Facebook / World Now briefing summarising 27 Nov 2026 —
+  https://www.facebook.com/reel/1161753372872832/
+- **First reported:** 27 Nov 2026.
+
+## PIN 8 — TOKYO: core CPI 2.9%, 16-month high
+
+- **Story:** Tokyo core CPI rose 2.9% year-on-year in November (data
+  released Friday 27 Nov), up from 2.6% in October, the fastest in 16
+  months (since July 2025) and just below the 3.0% forecast. Core
+  inflation has now stayed above the Bank of Japan's 2% target for three
+  straight months; the BOJ meets 17–18 December, with markets expecting
+  a hike to 1.5% from 1.25%.
+- **Sources:** Reuters, 27 Nov 2026 —
+  https://wtbx.com/2026/11/26/core-inflation-in-japans-capital-accelerates-in-november-2/
+  ; TradingView, published 27 Nov 02:41 UTC —
+  https://www.tradingview.com/news/binance_news:ec363c519094b:0-tokyo-core-cpi-rises-to-2-9-yoy-december-boj-rate-hike-expected/
+- **First reported:** 27 Nov 2026.
+
+## PIN 9 — MADRID: election campaign ends; vote Sunday 29 Nov
+
+- **Story:** Spain's snap general election campaign reached its final day
+  on Friday 27 Nov; closing rallies Friday evening (Socialists and Broad
+  Front in Madrid, PP in Seville, Vox in Valencia). PM Pedro Sánchez told
+  SER radio he would defy adverse polling and win a left-wing majority;
+  Saturday is a legal day of reflection (no campaigning), polls open
+  09:00–20:00 Sunday 29 Nov, result expected around midnight. Final polls
+  conflict: state pollster CIS put PSOE ahead (34.4%), private polls put
+  PP first (31–33%).
+- **Sources:** Reuters, 27 Nov 2026 —
+  https://northlandnewsradio.com/2026/11/27/spains-sanchez-insists-he-will-defy-polls-as-election-campaign-wraps-up/
+  ; QNC News, 27 Nov 2026 —
+  https://qncnews.com/2026/11/27/sanchez-vows-to-defy-the-polls-as-spain-election-campaign-ends-ahead-of-sunday-vote/
+- **First reported:** 27 Nov 2026.
+
+## GRID — 18 more stories (all first reported 27 Nov 2026)
+
+1. **ISTANBUL — Turkey ratifies Mecca defence pact.** Erdogan completes
+   Turkey's ratification of the Mecca Joint Defence Agreement with
+   Pakistan and Saudi Arabia (Official Gazette, Friday 27 Nov; pact
+   signed in Mecca 7 Aug, parliament ratified 5 Nov; attack on one =
+   attack on all). Source: Reuters, 27 Nov 2026 —
+   https://en.hathalyoum.net/amp/308739
+2. **RIYADH — Coalition hits 50 Houthi targets.** Saudi-led coalition
+   says it destroyed 50 Houthi targets in Sanaa, Hodeidah and Saada
+   after the Jazan refinery attack. Source: WW6RAG Daily Brief, 27 Nov
+   2026 — https://ww6rag.com/news/
+3. **KARACHI — Building collapse toll rises to 8.** Death toll from the
+   Baloch Colony building collapse rises to 8 on Friday (rescuers
+   recovered 4 more bodies; ~10 still missing, 14 injured). Note: the
+   collapse itself was 25 Nov — this is the 27 Nov toll UPDATE. Source:
+   AP, 27 Nov 2026 —
+   https://dailyfoxnews.com/news/45224/death-toll-rises-to-8-in-karachi-building-collapse
+4. **WASHINGTON — US trade deficit widens to -$149.5bn.** US goods trade
+   deficit widened $14bn to -$149.5bn in October; imports hit a record
+   $365.3bn (+6.1%), exports $215.8bn. Source: Zacks via TradingView,
+   27 Nov 2026 —
+   https://www.tradingview.com/news/zacks:1e77dae77094b:0-pre-markets-up-ahead-of-shortened-trading-session/
+5. **NEW YORK — Black Friday: $12.9bn forecast.** Adobe forecasts $12.9bn
+   spent today (+9.2% y/y); NRF expects ~183m shoppers and over $1tn in
+   Nov/Dec holiday sales. Source: Zacks via TradingView, 27 Nov 2026 —
+   https://www.tradingview.com/news/zacks:1e77dae77094b:0-pre-markets-up-ahead-of-shortened-trading-session/
+6. **WASHINGTON — Second judge blocks birthright order.** Second federal
+   judge blocks Trump's newer birthright-citizenship order. Source:
+   WW6RAG Daily Brief, 27 Nov 2026 — https://ww6rag.com/news/
+7. **WASHINGTON — Gun-dealer check rule takes effect.** DOJ rule takes
+   effect today (27 Nov) letting gun dealers run free FBI NICS checks on
+   employees/contractors with written consent. Source: WW6RAG Daily
+   Brief, 27 Nov 2026 — https://ww6rag.com/news/
+8. **PARIS — Cyberattack hits AFP platform.** Cyberattack forces Agence
+   France-Presse (AFP) to take its client news platform offline. Source:
+   WW6RAG Daily Brief, 27 Nov 2026 — https://ww6rag.com/news/
+9. **FRANKFURT — ECB picks Lagarde successor.** ECB picks Pablo Hernández
+   de Cos to succeed Christine Lagarde as its next chief. Source:
+   Headlines Briefing, 27 Nov 2026 —
+   https://headlinesbriefing.medium.com/daily-briefing-friday-november-27-2026-affb46f9a8c3
+10. **DUBAI — Dubai stocks erase wartime losses.** Dubai's benchmark stock
+    index erases wartime losses, passing its 27 Feb closing level; up
+    nearly 14% so far this month. Source: Dow Jones via Morningstar,
+    27 Nov 07:15 ET —
+    https://www.morningstar.com/news/dow-jones/202611272517/dow-jones-top-markets-headlines-at-7-am-et-stock-futures-jump-as-ai-trade-set-for-rebound-dubais
+11. **PARIS / MADRID — Inflation falls in France, Spain.** Inflation falls
+    more than expected in France and Spain in November on declining fuel
+    prices. Source: Dow Jones via Morningstar, 27 Nov 2026 —
+    https://www.morningstar.com/news/dow-jones/202611272517/dow-jones-top-markets-headlines-at-7-am-et-stock-futures-jump-as-ai-trade-set-for-rebound-dubais
+12. **BEIJING — China industrial profit surges.** China's industrial profit
+    surged in October despite headwinds, powered by strong tech exports.
+    Source: Dow Jones via Morningstar, 27 Nov 2026 —
+    https://www.morningstar.com/news/dow-jones/202611272517/dow-jones-top-markets-headlines-at-7-am-et-stock-futures-jump-as-ai-trade-set-for-rebound-dubais
+13. **TOKYO — TDK bets $635m on robot sensors.** TDK to invest ~$635m to
+    boost TMR sensor output targeting humanoid robots. Source: Token
+    Times AI news, 27 Nov 2026 — https://www.thetokentimes.io/issue/2026-11-27
+14. **TOKYO — JERA plans AI data centres.** Japan's JERA aims to build
+    Anthropic and Meta data centres near power plants (lead AI story of
+    the day). Source: Token Times, 27 Nov 2026 —
+    https://www.thetokentimes.io/issue/2026-11-27
+15. **SAN FRANCISCO — Epochal launches with $100m.** Epochal launches
+    with $100m in funding to help developers train predictive AI models.
+    Source: SiliconANGLE, 27 Nov 16:11 —
+    https://www.ai-news-brief.info/category/ai-siliconangle/
+16. **SAN FRANCISCO — AI staff warn models too powerful.** Staff at
+    Anthropic and OpenAI sound the alarm on advanced models "too powerful
+    to release", clashing with executives. Source: SiliconANGLE, 27 Nov
+    16:11 — https://www.ai-news-brief.info/category/ai-siliconangle/
+17. **NFL — Thanksgiving: three last-second finishes.** Bears 39–35 Lions
+    (TD with 3 seconds left), Eagles 39–38 Cowboys (from 31–10 down,
+    biggest Thanksgiving comeback ever), Bills 13–10 Chiefs (57-yard FG
+    as time expired). Note: games played evening 26 Nov US time; results
+    first published 27 Nov. Source: Side Action, 27 Nov 2026 —
+    https://sideaction.co.uk/sportsbook/news/nfl-thanksgiving-2026-results-bears-eagles-bills/
+18. **EUROPE — Europa League results.** Europa League matchday 5: Crystal
+    Palace 2–1 Real Sociedad; Juventus 4–1 Omonia; Celtic 2–1 Torreense;
+    AZ Alkmaar 4–2 Sparta Prague. Note: played evening 26 Nov CET;
+    results published 27 Nov. Source: Sportradar, 27 Nov 2026 —
+    https://sportradar.com/?q=1067991057401862199
+
+## DATE CHECK — deliberately excluded (first reported BEFORE 27 Nov)
+
+These appear in the poster's DATE CHECK box with the day each belongs to:
+
+1. Kuwait — drone attack kills two Italian Rheinmetall technicians — 26 Nov
+2. Jazan, Saudi Arabia — Houthi projectile hits Aramco's Jazan refinery,
+   killing one Nepali worker — 26 Nov
+3. USA — Thanksgiving storm cuts power to ~1 million customers — 26 Nov
+4. Gaza — Israeli strikes kill 10 Palestinians, incl. senior Hamas
+   official Khaled Abu Nada — 26 Nov
+5. Congo — Ebola outbreak passes 12,000 confirmed cases (12,021
+   infections, 5,904 deaths) — 26 Nov
+6. Cairo — fuel tanker overturns and catches fire on Ring Road, at least
+   31 killed, 21 injured — 25 Nov
+7. Karachi — six-storey building under construction collapses in Baloch
+   Colony — 25 Nov (only the toll rising to 8 is a 27 Nov update — see
+   Grid #3)
+8. New York — Macy's 100th Thanksgiving Day Parade postponed to
+   Saturday — announced 25 Nov
+9. Bangkok — explosion and fire at a major oil facility injures at least
+   7 — 26 Nov
+10. Washington — Trump calls Q3 GDP figures "fake" and demands a Commerce
+    Department investigation — 26 Nov
+11. London — ElevenLabs in early talks to raise funding at a $33bn
+    valuation — 26 Nov
+12. Berlin — SAP reportedly plans to lay off 10,000+ employees (9% of
+    staff) in an AI-led restructuring — 26 Nov
+13. Santa Clara — Nvidia's Jensen Huang reinstated as CEO after 11-day
+    exile — 24 Nov
+14. Mexico — cartel boss Fausto Isidro Meza Flores ("El Chapo Isidro")
+    captured — 22–23 Nov
+15. The Hague — trial of former Philippine President Rodrigo Duterte at
+    the ICC opens Monday 30 Nov 2026 — not a 27 Nov story (future event)
+
+## NOT USED — could not be verified
+
+- Indonesia celebrates the first birthday of "Rio", the country's first
+  homegrown giant panda — only a Facebook video briefing summary; no news
+  outlet found to confirm it.
+- Communal clashes in Borgu, Niger State, Nigeria, killed 74 people —
+  same single Facebook video briefing only.
+- Airstrike in Taiz, Yemen, reportedly killed 11 civilians (Houthi
+  authorities) — same single Facebook video briefing only.
+- Exact Black Friday actual sales figures for 27 Nov — only forecasts
+  were available at research time.
+- Precise Brent closing price for 27 Nov — intraday reports ranged
+  $97.71–$98; no settled close available at research time.
+- Venezuela "considers removing restrictions on opposition politicians"
+  (Reuters, 27 Nov, via Open Chronicle) — headline seen but no verified
+  details/numbers retrieved, so dropped rather than used unverified.
