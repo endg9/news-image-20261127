@@ -415,9 +415,10 @@ class Poster:
     def date_check(self):
         """Red box naming the look-alike stories that are NOT 27 Nov.
 
-        Three columns of six, each item carrying the day it really
+        Four columns of six, each item carrying the day it really
         belongs to, so the poster cannot be accused of passing off
-        yesterday's news as today's.
+        yesterday's news as today's. Items are kept short (<=44 chars)
+        so they fit the 244px column width.
         """
         d = self.d
         d.rectangle([16, 908, 1008, 994], outline=INK["red"], width=2)
@@ -425,7 +426,7 @@ class Poster:
                font=self.f["dct"], fill=INK["red"])
         for i, item in enumerate(self.data["date_check"]["items"]):
             col, row = divmod(i, 6)
-            x = 28 + col * 320
+            x = 24 + col * 244
             y = 932 + row * 10
             d.text((x, y), "x  " + item, font=self.f["dci"],
                    fill=INK["text"])

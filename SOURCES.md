@@ -195,12 +195,11 @@ verbatim from the research file `../work/research/27nov-stories.md`.
    +2.1%. Source: AP, 27 Nov 2026; TradingView News (dpa-AFX), 27 Nov
    2026 —
    https://www.tradingview.com/news/dpa_afx:bd7eb9dfe4dba:0-asian-shares-rally-on-hopes-of-policy-support/
-2. **RIYADH — Coalition hits 50 Houthi targets.** Saudi-led coalition
-   says it destroyed 50 Houthi targets in Sanaa, Hodeidah and Saada
-   after the Jazan refinery attack; Reuters reported further coalition
-   strikes on Hodeidah port on Friday 27 Nov. Source: The Insight
-   International, 27 Nov 2026 —
-   https://theinsightinternational.com/saudi-coalition-50-houthi-targets-sanaa-hodeidah-saada-november-27/
+2. **OSLO — Oil surplus of 5m bpd seen in 2027.** Rystad Energy
+   forecasts a global oil surplus of about 5 million barrels per day
+   next year, roughly 5% of worldwide demand, even if Gulf supplies
+   recover only partially. Source: Reuters via Kitco, 27 Nov 2026 —
+   https://www.kitco.com/news/off-the-wire/2026-11-27/opec-set-keep-oil-production-targets-steady-sources-say
 3. **KARACHI — Building collapse toll rises to 8.** Death toll from the
    Baloch Colony building collapse rises to 8 on Friday (rescuers
    recovered 4 more bodies; ~10 still missing, 14 injured). Note: the
@@ -212,10 +211,11 @@ verbatim from the research file `../work/research/27nov-stories.md`.
    $365.3bn (+6.1%), exports $215.8bn. Source: Zacks via TradingView,
    27 Nov 2026 —
    https://www.tradingview.com/news/zacks:1e77dae77094b:0-pre-markets-up-ahead-of-shortened-trading-session/
-5. **NEW YORK — Black Friday: $12.9bn forecast.** Adobe forecasts $12.9bn
-   spent today (+9.2% y/y); NRF expects ~183m shoppers and over $1tn in
-   Nov/Dec holiday sales. Source: Zacks via TradingView, 27 Nov 2026 —
-   https://www.tradingview.com/news/zacks:1e77dae77094b:0-pre-markets-up-ahead-of-shortened-trading-session/
+5. **PARIS — France GDP shrank 0.2% in Q3.** France's statistics agency
+   INSEE said Friday 27 Nov that GDP sank 0.2% in the third quarter,
+   revised down from the -0.1% first estimate. Source: Dow Jones via
+   Morningstar, 27 Nov 2026 —
+   https://www.morningstar.com/news/dow-jones/202611271818/inflation-slides-in-france-spain-on-declining-fuel-prices-3rd-update
 6. **SYDNEY — Flight Centre breach hits 500,000.** Flight Centre Travel
    Group disclosed a cyberattack on a third-party accommodation booking
    system; about 500,000 customer names were reportedly exposed, a very
@@ -231,7 +231,9 @@ verbatim from the research file `../work/research/27nov-stories.md`.
 7. **WASHINGTON — Gun-dealer check rule takes effect.** DOJ Firearm
    Handler Check rule takes effect today (27 Nov) letting gun dealers run
    free FBI NICS checks on employees/contractors with written consent.
-   Source: DOJ / NSSF, 27 Nov 2026 —
+   Note: the final rule was published in the Federal Register on 27 Oct
+   and announced 30 Oct — the card covers the 27 Nov effective date, not
+   the announcement. Source: DOJ / NSSF, 27 Nov 2026 —
    https://www.nssf.org/articles/nssf-gives-thanks-for-progress-partnership-and-the-firearm-industry/
 8. **PARIS — Cyberattack hits AFP platform.** Cyberattack forces Agence
    France-Presse (AFP) to take its AFP Forum client platform offline;
@@ -255,29 +257,45 @@ verbatim from the research file `../work/research/27nov-stories.md`.
     prices. Source: Dow Jones via Morningstar, 27 Nov 2026 —
     https://www.morningstar.com/news/dow-jones/202611272517/dow-jones-top-markets-headlines-at-7-am-et-stock-futures-jump-as-ai-trade-set-for-rebound-dubais
 12. **BEIJING — China industrial profit surges.** China's industrial profit
-    surged in October despite headwinds, powered by strong tech exports.
-    Source: Dow Jones via Morningstar, 27 Nov 2026 —
-    https://www.morningstar.com/news/dow-jones/202611272517/dow-jones-top-markets-headlines-at-7-am-et-stock-futures-jump-as-ai-trade-set-for-rebound-dubais
-13. **TOKYO — TDK bets $635m on robot sensors.** TDK to invest ~$635m to
-    boost TMR sensor output targeting humanoid robots. Source: Token
-    Times AI news, 27 Nov 2026 — https://www.thetokentimes.io/issue/2026-11-27
-14. **TOKYO — JERA plans AI data centres.** Japan's JERA aims to build
-    Anthropic and Meta data centres near power plants (lead AI story of
-    the day). Source: Token Times, 27 Nov 2026 —
-    https://www.thetokentimes.io/issue/2026-11-27
-15. **SAN FRANCISCO — Epochal launches with $100m.** Epochal launches
-    with $100m in funding to help developers train predictive AI models.
-    Source: SiliconANGLE, 27 Nov 16:11 —
-    https://www.ai-news-brief.info/category/ai-siliconangle/
-16. **SAN FRANCISCO — AI staff warn models too powerful.** Staff at
-    Anthropic and OpenAI sound the alarm on advanced models "too powerful
-    to release", clashing with executives. Source: SiliconANGLE, 27 Nov
-    16:11 — https://www.ai-news-brief.info/category/ai-siliconangle/
-17. **NFL — Thanksgiving: three last-second finishes.** Bears 39–35 Lions
+    rose 20.1% year-on-year in October, the fastest monthly pace since
+    May (NBS release 09:30 Beijing time, 27 Nov); Jan–Oct profit
+    +16.0%. Electronics profits more than doubled (+100.9%). Source:
+    dpa-AFX via TradingView, published 2026-11-27T06:37:58Z —
+    https://www.tradingview.com/news/dpa_afx:0fae92d51f72e:0-china-industrial-profits-log-robust-growth/
+13. **LONDON — FTSE 100 heads for best week in 8 months.** Britain's FTSE
+    100 rose 0.8% to 10,691.04 by 1101 GMT on Friday 27 Nov, on track for
+    its biggest weekly gain in about eight months, led by miners and
+    banks. Note: the +1.75% close to 10,609.30 was Thursday 26 Nov — the
+    card uses Friday's move, not Thursday's close. Source: Reuters via
+    LSE, published 2026-11-27T11:38:47Z —
+    https://www.lse.co.uk/news/britains-ftse-100-heads-for-best-week-in-8-months-miners-banks-rally-c0uos3plyu63fun.html
+14. **TOKYO — JERA plans AI data centres.** Japan's JERA is in talks with
+    Anthropic, Meta, Amazon, Microsoft and Google about building data
+    centres beside its Tokyo-area power plants, Nikkei reported (JERA
+    global CEO Yukio Kani). No deal signed. Note: the $15bn Chiba /
+    400MW figures appear only in secondary coverage and are NOT used.
+    Source: Nikkei via Reuters, published 2026-11-27T01:00:00Z —
+    https://furtherasia.com/jera-data-centres-draw-anthropic-and-meta-to-japan/
+15. **LONDON — Silver surges 7.8% as metals rally.** COMEX silver futures
+    climbed 7.8% to $43.69 by 04:41 UTC on Friday 27 Nov, outpacing gold
+    (+2.7% to $3,662), after both metals hit their lowest in over a year
+    on Wednesday. Note: later intraday readings reached $44+ (CoinSpeaker
+    +11.4% to $44.60) — the card uses KuCoin's 04:41 UTC figures only.
+    Source: KuCoin, 27 Nov 2026 —
+    https://www.kucoin.com/news/flash/gold-surges-2-7-to-3-662-as-bitcoin-holds-at-61-463
+16. **VIENNA — OPEC+ to set 2027 output on Sunday.** OPEC+ ministers meet
+    Sunday 29 Nov to set 2027 production quotas; sources told Reuters on
+    27 Nov the group is set to keep first-quarter 2027 targets unchanged,
+    with uncertainty over the Iran war clouding the talks. Source: Reuters
+    via Kitco, 27 Nov 2026 —
+    https://www.kitco.com/news/off-the-wire/2026-11-27/opec-set-keep-oil-production-targets-steady-sources-say
+17. **NFL — Thanksgiving: last-second finishes.** Bears 39–35 Lions
     (TD with 3 seconds left), Eagles 39–38 Cowboys (from 31–10 down,
     biggest Thanksgiving comeback ever), Bills 13–10 Chiefs (57-yard FG
     as time expired). Note: games played evening 26 Nov US time; results
-    first published 27 Nov. Source: Side Action, 27 Nov 2026 —
+    first published 27 Nov. The poster detail names two of the three
+    games (the third was trimmed for the 2-line cap), so the headline
+    carries no number. Source: Side Action, 27 Nov 2026 —
     https://sideaction.co.uk/sportsbook/news/nfl-thanksgiving-2026-results-bears-eagles-bills/
 18. **EUROPE — Europa League results.** Europa League matchday 5: Crystal
     Palace 2–1 Real Sociedad; Juventus 4–1 Omonia; Celtic 2–1 Torreense;
@@ -327,6 +345,27 @@ These appear in the poster's DATE CHECK box with the day each belongs to:
 18. Istanbul — Turkey ratifies Mecca defence pact — parliament ratified
     5 Nov, law signed 13 Nov, published in Official Gazette 14 Nov
     (re-reported 27 Nov, but the act is 14 Nov)
+19. San Francisco — Epochal launches with $100m — first reported 24 Nov
+    (SiliconANGLE URL /2026/11/24/, byline Nov 24 2026; Dealroom:
+    "launched on 24 November 2026"). The 27 Nov mirror timestamp
+    (ai-news-brief.info "27 Nov 16:11") was the aggregator's index time,
+    not the first report.
+20. San Francisco — AI staff warn models too powerful — Axios report
+    24 Nov (SiliconANGLE "NOVEMBER 24 2026"; Inc published
+    2026-11-24T18:16:29Z). Same mirror-timestamp error as #19.
+21. Tokyo — TDK bets $635m on robot sensors — announced 26 Nov
+    (Bloomberg via The Next Web, timestamp 2026-11-26T21:45:22Z; Ground
+    News: "BizToc broke the news Thursday, November 26, 2026"). The
+    Token Times issue date (27 Nov) was the newsletter date, not the
+    first report.
+22. New York — Black Friday $12.9bn forecast — Adobe's holiday forecast
+    was published 28 Sep 2026 (news.adobe.com / BusinessWire). The 27 Nov
+    Zacks pre-market piece only repeated the two-month-old figure.
+23. Riyadh — Coalition hits 50 Houthi targets — announced Thursday night
+    26 Nov on X by coalition spokesman al-Maliki (The Insight
+    International's report is dated 27 Nov, but the announcement was
+    Thursday night). The Jazan refinery attack that triggered it is
+    already DATE CHECK item 2 (26 Nov).
 
 ## NOT USED — could not be verified
 
